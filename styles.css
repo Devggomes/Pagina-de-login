@@ -1,0 +1,450 @@
+/* ========================================
+   RESET E VARIÁVEIS GLOBAIS
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primary: #00ffaa;        /* Verde (cor principal) */
+    --color-secondary: #003f0e;      /* Amarelo suave (cor secundária) */
+    --color-dark: #1f2937;           /* Cinzento escuro */
+    --color-light: #f3f4f6;          /* Cinzento claro */
+    --color-white: #ffffff;          /* Branco */
+    --color-error: #ef4444;          /* Vermelho para erros */
+    --color-success: #059669;        /* Verde escuro para sucesso */
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 12px;
+}
+
+/* ========================================
+   ESTILOS GERAIS
+   ======================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ========================================
+   CONTAINER PRINCIPAL
+   ======================================== */
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
+/* ========================================
+   CARDS DE FORMULÁRIO
+   ======================================== */
+
+.form-container {
+    background: var(--color-white);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    opacity: 1;
+    transform: translateY(0);
+    transition: var(--transition);
+    pointer-events: auto;
+}
+
+/* Estado de animação: tela oculta */
+.form-container.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    position: absolute;
+}
+
+/* ========================================
+   HEADER DOS FORMULÁRIOS
+   ======================================== */
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header h1 {
+    color: var(--color-dark);
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.form-header p {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ========================================
+   CONTEÚDO DOS FORMULÁRIOS
+   ======================================== */
+
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ========================================
+   GRUPOS DE FORMULÁRIO
+   ======================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--color-dark);
+    font-weight: 600;
+    font-size: 14px;
+    padding-left: 4px;
+}
+
+.form-group input {
+    padding: 12px 16px;
+    border: 2px solid var(--color-light);
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    color: var(--color-dark);
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input::placeholder {
+    color: #9ca3af;
+}
+
+/* Estado de foco no input */
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    background-color: rgba(16, 185, 129, 0.02);
+}
+
+/* Estado de erro */
+.form-group input.error {
+    border-color: var(--color-error);
+    background-color: rgba(239, 68, 68, 0.05);
+}
+
+.form-group input.error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* ========================================
+   CONTAINER DE SENHA
+   ======================================== */
+
+.password-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-container input {
+    width: 100%;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 8px;
+    color: #6b7280;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--color-primary);
+}
+
+/* ========================================
+   MENSAGENS DE ERRO
+   ======================================== */
+
+.error-message {
+    color: var(--color-error);
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 18px;
+    display: block;
+}
+
+/* ========================================
+   BOTÕES
+   ======================================== */
+
+.btn {
+    padding: 12px 16px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: inherit;
+}
+
+/* Botão primário */
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-success) 100%);
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+}
+
+/* ========================================
+   LINK COMO BOTÃO
+   ======================================== */
+
+.link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: inherit;
+    transition: var(--transition);
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.link-button:hover {
+    color: var(--color-success);
+    text-decoration: underline;
+}
+
+/* ========================================
+   FOOTER DOS FORMULÁRIOS
+   ======================================== */
+
+.form-footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-footer p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* ========================================
+   MODAL DE SUCESSO
+   ======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    opacity: 0;
+    transition: var(--transition);
+    pointer-events: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-medium);
+    max-width: 400px;
+    width: 90%;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 24px;
+    border-bottom: 2px solid var(--color-light);
+    text-align: center;
+}
+
+.modal-header h2 {
+    color: var(--color-success);
+    font-size: 22px;
+}
+
+.modal-body {
+    padding: 24px;
+    text-align: center;
+}
+
+.modal-body p {
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.modal-footer {
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ========================================
+   ANIMAÇÕES
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-container:not(.hidden) {
+    animation: slideDown 0.4s ease;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 30px 20px;
+    }
+
+    .form-header h1 {
+        font-size: 24px;
+    }
+
+    .btn,
+    .form-group input {
+        font-size: 16px; /* Previne zoom no mobile */
+    }
+
+    .container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .form-container {
+        padding: 24px 16px;
+    }
+
+    .form-header h1 {
+        font-size: 22px;
+    }
+
+    .form-header p {
+        font-size: 13px;
+    }
+
+    .form-group label {
+        font-size: 13px;
+    }
+}
+
+/* ========================================
+   MODO ESCURO (FUTURO)
+   ======================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-dark: #f3f4f6;
+        --color-light: #374151;
+        --color-white: #1f2937;
+    }
+
+    .form-group input {
+        background-color: #111827;
+        color: #ffffff;
+    }
+
+    .form-group input::placeholder {
+        color: #9ca3af;
+    }
+
+    .form-group input:focus {
+        background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .form-container {
+        background: #111827;
+    }
+
+    .form-group label {
+        color: #ffffff;
+    }
+
+    .form-header h1 {
+        color: #ffffff;
+    }
+
+    .form-header p {
+        color: #d1d5db;
+    }
+}

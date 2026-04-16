@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Acesso ao BEtAi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Login -->
+        <div class="form-container login-form" id="loginForm">
+            <div class="form-header">
+                <h1>Bem-vindo</h1>
+                <p>Faça login para continuar</p>
+            </div>
+
+            <form id="loginFormElement" class="form-content">
+                <!-- Campo de Usuário -->
+                <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="Digite seu usuário"
+                        required
+                    >
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <!-- Campo de Senha -->
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <div class="password-container">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Digite sua senha"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            class="toggle-password" 
+                            id="togglePassword"
+                            title="Mostrar/Ocultar senha"
+                        >
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- Botão de Login -->
+                <button type="submit" class="btn btn-primary">
+                    Entrar
+                </button>
+            </form>
+
+            <!-- Link para Cadastro -->
+            <div class="form-footer">
+                <p>Não tem conta? 
+                    <button 
+                        type="button" 
+                        class="link-button" 
+                        id="switchToRegister"
+                    >
+                        Cadastre-se
+                    </button>
+                </p>
+            </div>
+        </div>
+
+        <!-- Tela de Cadastro (Modal) -->
+        <div class="form-container register-form" id="registerForm">
+            <div class="form-header">
+                <h1>Criar Conta</h1>
+                <p>Preencha seus dados para se cadastrar</p>
+            </div>
+
+            <form id="registerFormElement" class="form-content">
+                <!-- Campo de Nome -->
+                <div class="form-group">
+                    <label for="fullname">Nome Completo</label>
+                    <input 
+                        type="text" 
+                        id="fullname" 
+                        name="fullname" 
+                        placeholder="Digite seu nome completo"
+                        required
+                    >
+                    <span class="error-message" id="fullnameError"></span>
+                </div>
+
+                <!-- Campo de Email -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Digite seu email"
+                        required
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Campo de Senha -->
+                <div class="form-group">
+                    <label for="registerPassword">Senha</label>
+                    <div class="password-container">
+                        <input 
+                            type="password" 
+                            id="registerPassword" 
+                            name="registerPassword" 
+                            placeholder="Mínimo 6 caracteres"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            class="toggle-password" 
+                            id="toggleRegisterPassword"
+                            title="Mostrar/Ocultar senha"
+                        >
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="error-message" id="registerPasswordError"></span>
+                </div>
+
+                <!-- Campo de Confirmação de Senha -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Senha</label>
+                    <div class="password-container">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirme sua senha"
+                            required
+                        >
+                        <button 
+                            type="button" 
+                            class="toggle-password" 
+                            id="toggleConfirmPassword"
+                            title="Mostrar/Ocultar senha"
+                        >
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <!-- Botão de Cadastro -->
+                <button type="submit" class="btn btn-primary">
+                    Cadastrar
+                </button>
+            </form>
+
+            <!-- Link para Voltar ao Login -->
+            <div class="form-footer">
+                <p>Já tem conta? 
+                    <button 
+                        type="button" 
+                        class="link-button" 
+                        id="switchToLogin"
+                    >
+                        Faça login
+                    </button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Sucesso -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cadastro realizado! ✓</h2>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="closeModal">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

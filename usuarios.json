@@ -1,0 +1,53 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nome": "jardeson gomes",
+      "email": "jardeson98gomes@gmail.com",
+      "senha": "$2a$10$TzBgW6ZhHJJaRhtMK3T4A.W9dFdtlbxKJYnoi4uum2jGWJuf9JLCq",
+      "data_criacao": "2026-04-15T19:44:37.749Z",
+      "funcao": "administrador"
+    },
+    {
+      "id": 2,
+      "nome": "fulano de tal",
+      "email": "fulano123@gmail.com",
+      "senha": "$2a$10$h9tiYb.EQWHzFlavGZOYm.1cIWVVWQHR7JuRWT8UX2fMJpHTxLvBK",
+      "data_criacao": "2026-04-16T13:11:36.444Z",
+      "funcao": "usuario"
+    }
+  ],
+  "logs": [
+    {
+      "usuario_id": 1,
+      "tipo_evento": "cadastro",
+      "data_evento": "2026-04-15T19:44:37.749Z"
+    },
+    {
+      "usuario_id": 1,
+      "tipo_evento": "login",
+      "data_evento": "2026-04-15T19:46:26.153Z"
+    },
+    {
+      "usuario_id": 1,
+      "tipo_evento": "login",
+      "data_evento": "2026-04-15T19:46:47.358Z"
+    },
+    {
+      "usuario_id": 1,
+      "tipo_evento": "login",
+      "data_evento": "2026-04-15T19:57:45.451Z"
+    },
+    {
+      "usuario_id": 2,
+      "tipo_evento": "cadastro",
+      "data_evento": "2026-04-16T13:11:36.444Z"
+    },
+    {
+      "usuario_id": 2,
+      "tipo_evento": "login",
+      "data_evento": "2026-04-16T13:12:17.039Z"
+    }
+  ],
+  "proximoId": 3
+}
